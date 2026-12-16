@@ -1,0 +1,23 @@
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = UfsProbeDxe
+  FILE_GUID                      = 4A797A9B-99C0-43BF-9E6D-9159817E8516
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = UfsProbeDxeEntryPoint
+
+[Sources]
+  UfsProbeDxe.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+
+[LibraryClasses]
+  BaseLib
+  IoLib
+  PrintLib
+  SerialPortLib
+  UefiDriverEntryPoint
+
+[Depex]
+  TRUE

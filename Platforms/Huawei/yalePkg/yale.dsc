@@ -60,6 +60,12 @@
   MemoryMapLib|yalePkg/Library/MemoryMapLib/MemoryMapLib.inf
 
 [Components]
+  # UFS register probe: deliberately halts boot.
+  HiSiliconPkg/Drivers/UfsProbeDxe/UfsProbeDxe.inf {
+    <LibraryClasses>
+      SerialPortLib|SiliciumPkg/Library/FrameBufferSerialPortLib/FrameBufferSerialPortLib.inf
+  }
+
   #
   # ACPI Tables
   #
