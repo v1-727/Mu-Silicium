@@ -9,3 +9,7 @@
 
 [Guids]
   gHiSiliconPkgTokenSpaceGuid           = { 0x65078D04, 0x8152, 0x024B, { 0xB6, 0xE0, 0xAD, 0x8F, 0xEA, 0x63, 0xF8, 0x45 } }
+
+[PcdsFixedAtBuild]
+  gHiSiliconPkgTokenSpaceGuid.PcdUfsHcBaseAddress|0|UINT64|0x00000001
+  gHiSiliconPkgTokenSpaceGuid.PcdUfsSysCtrlBaseAddress|0|UINT64|0x00000002

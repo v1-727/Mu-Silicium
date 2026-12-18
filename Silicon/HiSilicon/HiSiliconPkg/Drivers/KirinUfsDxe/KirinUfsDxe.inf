@@ -1,0 +1,54 @@
+## @file
+# Standalone Kirin 980 UFS storage, based on SamsungPkg's direct Block I/O design.
+# SPDX-License-Identifier: BSD-2-Clause-Patent
+##
+[Defines]
+  INF_VERSION                    = 0x00010019
+  BASE_NAME                      = KirinUfsDxe
+  FILE_GUID                      = C6C73A5B-376D-4ED2-A89C-A64FB338EFC1
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 2.0
+  ENTRY_POINT                    = KirinUfsEntryPoint
+
+[Sources]
+  KirinUfsDxe.c
+  KirinUfsDxe.h
+  KirinUfsPlatform.c
+  KirinUfsTransport.c
+  KirinUfsDevice.c
+
+[Packages]
+  EmbeddedPkg/EmbeddedPkg.dec
+  MdePkg/MdePkg.dec
+  HiSiliconPkg/HiSiliconPkg.dec
+
+[LibraryClasses]
+  BaseLib
+  BaseMemoryLib
+  DebugLib
+  DevicePathLib
+  DmaLib
+  IoLib
+  MemoryAllocationLib
+  PcdLib
+  TimerLib
+  UefiBootServicesTableLib
+  UefiDriverEntryPoint
+
+[Guids]
+  gEfiEventExitBootServicesGuid
+  gEfiDiskInfoUfsInterfaceGuid
+
+[Protocols]
+  gEfiCpuArchProtocolGuid                  ## CONSUMES
+  gEfiTimerArchProtocolGuid                ## CONSUMES
+  gEfiDevicePathProtocolGuid               ## PRODUCES
+  gEfiBlockIoProtocolGuid                  ## PRODUCES
+  gEfiDiskInfoProtocolGuid                 ## PRODUCES
+
+[FixedPcd]
+  gHiSiliconPkgTokenSpaceGuid.PcdUfsHcBaseAddress
+  gHiSiliconPkgTokenSpaceGuid.PcdUfsSysCtrlBaseAddress
+
+[Depex]
+  gEfiCpuArchProtocolGuid AND gEfiTimerArchProtocolGuid

@@ -24,11 +24,15 @@
   SKUID_IDENTIFIER               = DEFAULT
   FLASH_DEFINITION               = yalePkg/yale.fdf
   USE_CUSTOM_DISPLAY_DRIVER      = 0
+  ENABLE_CPU_PROBE               = 1
 
 !include Hi3680Pkg/Hi3680Pkg.dsc.inc
 
 [PcdsFixedAtBuild]
   gArmTokenSpaceGuid.PcdSystemMemoryBase|0x00000000
+
+  gHiSiliconPkgTokenSpaceGuid.PcdUfsHcBaseAddress|0xFF3C0000
+  gHiSiliconPkgTokenSpaceGuid.PcdUfsSysCtrlBaseAddress|0xFF3E0000
 
   #
   # UEFI Stack
@@ -59,16 +63,24 @@
   MemoryMapLib|yalePkg/Library/MemoryMapLib/MemoryMapLib.inf
 
 [Components]
-  # UFS register probe: deliberately halts boot.
-  HiSiliconPkg/Drivers/UfsProbeDxe/UfsProbeDxe.inf {
+!if $(ENABLE_CPU_PROBE) == 1
+  # Kirin 980 CPU / HHEE / Timer / GICv3 / PSCI / ACPI probe (halts after dump).
+  HiSiliconPkg/Drivers/CpuProbeDxe/CpuProbeDxe.inf {
     <LibraryClasses>
       SerialPortLib|SiliciumPkg/Library/FrameBufferSerialPortLib/FrameBufferSerialPortLib.inf
+  }
+!endif
+
+  HiSiliconPkg/Drivers/KirinUfsDxe/KirinUfsDxe.inf {
+    <LibraryClasses>
+      DmaLib|EmbeddedPkg/Library/NonCoherentDmaLib/NonCoherentDmaLib.inf
+      IoMmuLib|MdeModulePkg/Library/IoMmuLibNull/IoMmuLibNull.inf
   }
 
   #
   # ACPI Tables
   #
-  #yale/AcpiTables.inf
+  yale/AcpiTables.inf
 
   #
   # Input
