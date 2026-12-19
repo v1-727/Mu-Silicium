@@ -62,6 +62,11 @@
   #
   MemoryMapLib|yalePkg/Library/MemoryMapLib/MemoryMapLib.inf
 
+  #
+  # Input Libraries
+  #
+  KeypadDeviceLib|yalePkg/Library/KeypadDeviceLib/KeypadDeviceLib.inf
+
 [Components]
   ArmPlatformPkg/Drivers/PL061GpioDxe/PL061GpioDxe.inf
 
@@ -79,5 +84,5 @@
   #
   # Input
   #
-  # SiliciumPkg/Drivers/KeypadDxe/KeypadDxe.inf
-  # SiliciumPkg/Drivers/KeypadDeviceDxe/KeypadDeviceDxe.inf
+  SiliciumPkg/Drivers/KeypadDxe/KeypadDxe.inf
+  SiliciumPkg/Drivers/KeypadDeviceDxe/KeypadDeviceDxe.inf
