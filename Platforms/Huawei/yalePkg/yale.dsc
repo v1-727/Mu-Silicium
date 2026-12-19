@@ -24,12 +24,12 @@
   SKUID_IDENTIFIER               = DEFAULT
   FLASH_DEFINITION               = yalePkg/yale.fdf
   USE_CUSTOM_DISPLAY_DRIVER      = 0
-  ENABLE_CPU_PROBE               = 1
 
 !include Hi3680Pkg/Hi3680Pkg.dsc.inc
 
 [PcdsFixedAtBuild]
   gArmTokenSpaceGuid.PcdSystemMemoryBase|0x00000000
+  gArmPlatformTokenSpaceGuid.PcdPL061GpioBase|0xFFF0F000
 
   gHiSiliconPkgTokenSpaceGuid.PcdUfsHcBaseAddress|0xFF3C0000
   gHiSiliconPkgTokenSpaceGuid.PcdUfsSysCtrlBaseAddress|0xFF3E0000
@@ -63,13 +63,7 @@
   MemoryMapLib|yalePkg/Library/MemoryMapLib/MemoryMapLib.inf
 
 [Components]
-!if $(ENABLE_CPU_PROBE) == 1
-  # Kirin 980 CPU / HHEE / Timer / GICv3 / PSCI / ACPI probe (halts after dump).
-  HiSiliconPkg/Drivers/CpuProbeDxe/CpuProbeDxe.inf {
-    <LibraryClasses>
-      SerialPortLib|SiliciumPkg/Library/FrameBufferSerialPortLib/FrameBufferSerialPortLib.inf
-  }
-!endif
+  ArmPlatformPkg/Drivers/PL061GpioDxe/PL061GpioDxe.inf
 
   HiSiliconPkg/Drivers/KirinUfsDxe/KirinUfsDxe.inf {
     <LibraryClasses>
@@ -80,7 +74,7 @@
   #
   # ACPI Tables
   #
-  yale/AcpiTables.inf
+  # yale/AcpiTables.inf
 
   #
   # Input

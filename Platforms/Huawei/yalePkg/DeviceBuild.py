@@ -37,8 +37,8 @@ class CommonPlatform ():
         "Silicon/HiSilicon",
         "Silicon/Silicium",
         "Silicium-ACPI",
-        "Silicium-ACPI/Platforms/Huawei",
-        "Silicium-ACPI/Silicon/HiSilicon",
+        #"Silicium-ACPI/Platforms/Huawei",
+        #"Silicium-ACPI/Silicon/HiSilicon",
     )
 
 # ####################################################################################### #
