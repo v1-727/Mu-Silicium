@@ -1,0 +1,21 @@
+#ifndef HI_SILICON_POWER_KEY_PROTOCOL_H
+#define HI_SILICON_POWER_KEY_PROTOCOL_H
+
+#include <Uefi.h>
+
+typedef struct _HISILICON_POWER_KEY_PROTOCOL HISILICON_POWER_KEY_PROTOCOL;
+
+typedef
+EFI_STATUS
+(EFIAPI *HISILICON_POWER_KEY_GET_STATE)(
+  IN  HISILICON_POWER_KEY_PROTOCOL  *This,
+  OUT BOOLEAN                       *Pressed
+  );
+
+struct _HISILICON_POWER_KEY_PROTOCOL {
+  HISILICON_POWER_KEY_GET_STATE  GetState;
+};
+
+extern EFI_GUID  gHiSiliconPowerKeyProtocolGuid;
+
+#endif

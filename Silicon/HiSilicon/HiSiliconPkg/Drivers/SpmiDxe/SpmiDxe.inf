@@ -1,0 +1,25 @@
+[Defines]
+  INF_VERSION                    = 0x00010019
+  BASE_NAME                      = SpmiDxe
+  FILE_GUID                      = 710A62B1-1958-45E8-9CD8-38A01E7CE9D4
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = SpmiDxeEntryPoint
+
+[Sources]
+  SpmiDxe.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  HiSiliconPkg/HiSiliconPkg.dec
+
+[LibraryClasses]
+  ArmSmcLib
+  UefiBootServicesTableLib
+  UefiDriverEntryPoint
+
+[Protocols]
+  gHiSiliconSpmiProtocolGuid       ## PRODUCES
+
+[Depex]
+  TRUE

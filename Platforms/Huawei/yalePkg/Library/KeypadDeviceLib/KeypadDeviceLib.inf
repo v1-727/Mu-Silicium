@@ -13,6 +13,7 @@
 [Packages]
   MdePkg/MdePkg.dec
   EmbeddedPkg/EmbeddedPkg.dec
+  HiSiliconPkg/HiSiliconPkg.dec
   SiliciumPkg/SiliciumPkg.dec
 
 [LibraryClasses]
@@ -22,3 +23,4 @@
 
 [Protocols]
   gEmbeddedGpioProtocolGuid
+  gHiSiliconPowerKeyProtocolGuid

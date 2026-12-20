@@ -22,6 +22,8 @@
   INF ArmPkg/Drivers/ArmGicDxe/ArmGicDxe.inf
   INF ArmPkg/Drivers/TimerDxe/TimerDxe.inf
   INF ArmPlatformPkg/Drivers/PL061GpioDxe/PL061GpioDxe.inf
+  INF HiSiliconPkg/Drivers/SpmiDxe/SpmiDxe.inf
+  INF HiSiliconPkg/Drivers/PowerKeyDxe/PowerKeyDxe.inf
   INF HiSiliconPkg/Drivers/KirinUfsDxe/KirinUfsDxe.inf
   INF MdeModulePkg/Universal/Disk/DiskIoDxe/DiskIoDxe.inf
   INF MdeModulePkg/Universal/Disk/PartitionDxe/PartitionDxe.inf

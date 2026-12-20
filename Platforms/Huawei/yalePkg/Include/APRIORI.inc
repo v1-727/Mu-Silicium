@@ -21,6 +21,8 @@ APRIORI DXE {
   INF MdeModulePkg/Universal/CapsuleRuntimeDxe/CapsuleRuntimeDxe.inf
   INF MdeModulePkg/Universal/HiiDatabaseDxe/HiiDatabaseDxe.inf
   INF ArmPlatformPkg/Drivers/PL061GpioDxe/PL061GpioDxe.inf
+  INF HiSiliconPkg/Drivers/SpmiDxe/SpmiDxe.inf
+  INF HiSiliconPkg/Drivers/PowerKeyDxe/PowerKeyDxe.inf
   INF MdeModulePkg/Universal/BdsDxe/BdsDxe.inf
 
 !if $(USE_CUSTOM_DISPLAY_DRIVER) == 0

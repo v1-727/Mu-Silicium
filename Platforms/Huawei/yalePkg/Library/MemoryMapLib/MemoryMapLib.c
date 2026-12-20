@@ -24,9 +24,7 @@ gMemoryDescriptor[] = {
   {"BL31",             0x12200000, 0x00600000, AddMem, MEM_RES, SYS_MEM_CAP, Reserv, WRITE_BACK},
   {"Secure OS",        0x12800000, 0x03000000, AddMem, MEM_RES, SYS_MEM_CAP, Reserv, WRITE_BACK},
   {"Voice ID",         0x15800000, 0x00500000, AddMem, MEM_RES, SYS_MEM_CAP, Reserv, WRITE_BACK},
-  {"Secure FaceDetect",0x15D00000, 0x03900000, AddMem, MEM_RES, SYS_MEM_CAP, Reserv, WRITE_BACK},
   {"Modem Secure",     0x20000000, 0x0BC80000, AddMem, MEM_RES, SYS_MEM_CAP, Reserv, WRITE_BACK},
-  {"Supersonic",       0x2BF80000, 0x00E80000, AddMem, MEM_RES, SYS_MEM_CAP, Reserv, WRITE_BACK},
   {"Secure Camera",    0x2CE00000, 0x00C00000, AddMem, MEM_RES, SYS_MEM_CAP, Reserv, WRITE_BACK},
   {"HiFi Base",        0x2DA00000, 0x00F80000, AddMem, MEM_RES, SYS_MEM_CAP, Reserv, WRITE_BACK},
   {"HiFi Data",        0x2E980000, 0x00580000, AddMem, MEM_RES, SYS_MEM_CAP, Reserv, WRITE_BACK},
@@ -48,11 +46,7 @@ gMemoryDescriptor[] = {
   {"UFS",                0xFF3C0000, 0x00020000, AddDev, MMAP_IO, UNCACHEABLE, MmIO,   NS_DEVICE},
   {"UFS SYSCTRL",        0xFF3E0000, 0x00001000, AddDev, MMAP_IO, UNCACHEABLE, MmIO,   NS_DEVICE},
   {"SCTRL",              0xFFF0A000, 0x00001000, AddDev, MMAP_IO, UNCACHEABLE, MmIO,   NS_DEVICE},
-
-  // Rank1 tail (must stay last: descriptors are in address order)
-  // fdt.dts dmss_pt: reg 0x140000000+0x80000000, no-map. Its status string
-  // is "disable" (not "disabled"), so stock DT parsing treats it as available.
-  {"DMSS PT",          0x140000000ULL, 0x80000000ULL, AddMem, MEM_RES, SYS_MEM_CAP, Reserv, WRITE_BACK},
+  {"GPIO26 (PL061)",     0xFFF0F000, 0x00001000, AddDev, MMAP_IO, UNCACHEABLE, MmIO,   NS_DEVICE},
 };
 
 VOID

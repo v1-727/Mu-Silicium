@@ -1,4 +1,4 @@
-// Based on the x1s keypad library. Yale exposes only the volume keys here.
+// Based on the x1s keypad library, using PMIC state for the power key.
 #include <Uefi.h>
 
 #include <Library/BaseMemoryLib.h>
@@ -7,6 +7,7 @@
 #include <Library/UefiBootServicesTableLib.h>
 
 #include <Protocol/EmbeddedGpio.h>
+#include <Protocol/PowerKey.h>
 
 // PL061 exposes GPIO26 as local pins 0..7 at PcdPL061GpioBase.
 #define YALE_VOLUME_UP_GPIO    5
@@ -16,9 +17,11 @@
 typedef struct {
   KEY_CONTEXT        EfiKeyContext;
   EMBEDDED_GPIO_PIN  Pin;
+  BOOLEAN            IsPowerKey;
 } KEY_CONTEXT_PRIVATE;
 
 STATIC EMBEDDED_GPIO  *mGpioProtocol;
+STATIC HISILICON_POWER_KEY_PROTOCOL  *mPowerKeyProtocol;
 
 STATIC
 inline
@@ -101,15 +104,21 @@ LibKeyUpdateKeyStatus (
 }
 
 STATIC KEY_CONTEXT_PRIVATE  mKeyContextVolumeUp = {
-  .Pin = YALE_VOLUME_UP_GPIO
+  .Pin        = YALE_VOLUME_UP_GPIO,
+  .IsPowerKey = FALSE
 };
 STATIC KEY_CONTEXT_PRIVATE  mKeyContextVolumeDown = {
-  .Pin = YALE_VOLUME_DOWN_GPIO
+  .Pin        = YALE_VOLUME_DOWN_GPIO,
+  .IsPowerKey = FALSE
+};
+STATIC KEY_CONTEXT_PRIVATE  mKeyContextPower = {
+  .IsPowerKey = TRUE
 };
 
 STATIC KEY_CONTEXT_PRIVATE  *mKeyList[] = {
   &mKeyContextVolumeUp,
-  &mKeyContextVolumeDown
+  &mKeyContextVolumeDown,
+  &mKeyContextPower
 };
 
 RETURN_STATUS
@@ -133,6 +142,9 @@ KeypadDeviceReset (
   LibKeyInitializeKeyContext (&mKeyContextVolumeDown.EfiKeyContext);
   mKeyContextVolumeDown.EfiKeyContext.KeyData.Key.ScanCode = SCAN_DOWN;
 
+  LibKeyInitializeKeyContext (&mKeyContextPower.EfiKeyContext);
+  mKeyContextPower.EfiKeyContext.KeyData.Key.UnicodeChar = CHAR_CARRIAGE_RETURN;
+
   return EFI_SUCCESS;
 }
 
@@ -144,6 +156,7 @@ KeypadDeviceGetKeys (
   )
 {
   EFI_STATUS           Status;
+  BOOLEAN              IsPressed;
   UINTN                GpioValue;
   UINTN                Index;
   KEY_CONTEXT_PRIVATE  *Context;
@@ -151,13 +164,36 @@ KeypadDeviceGetKeys (
   // Retry on each poll if PL061 has not published its protocol yet.
   if (mGpioProtocol == NULL) {
     Status = gBS->LocateProtocol (&gEmbeddedGpioProtocolGuid, NULL, (VOID **)&mGpioProtocol);
-    if (EFI_ERROR (Status)) {
-      return EFI_SUCCESS;
-    }
   }
 
   for (Index = 0; Index < ARRAY_SIZE (mKeyList); Index++) {
     Context = mKeyList[Index];
+
+    if (Context->IsPowerKey) {
+      if (mPowerKeyProtocol == NULL) {
+        Status = gBS->LocateProtocol (
+                        &gHiSiliconPowerKeyProtocolGuid,
+                        NULL,
+                        (VOID **)&mPowerKeyProtocol
+                        );
+        if (EFI_ERROR (Status)) {
+          continue;
+        }
+      }
+
+      Status = mPowerKeyProtocol->GetState (mPowerKeyProtocol, &IsPressed);
+      if (EFI_ERROR (Status)) {
+        return Status;
+      }
+
+      LibKeyUpdateKeyStatus (&Context->EfiKeyContext, KeypadReturnApi, IsPressed, Delta);
+      continue;
+    }
+
+    if (mGpioProtocol == NULL) {
+      continue;
+    }
+
     Status  = mGpioProtocol->Get (mGpioProtocol, Context->Pin, &GpioValue);
     if (EFI_ERROR (Status)) {
       return Status;

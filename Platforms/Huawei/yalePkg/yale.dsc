@@ -69,6 +69,8 @@
 
 [Components]
   ArmPlatformPkg/Drivers/PL061GpioDxe/PL061GpioDxe.inf
+  HiSiliconPkg/Drivers/SpmiDxe/SpmiDxe.inf
+  HiSiliconPkg/Drivers/PowerKeyDxe/PowerKeyDxe.inf
 
   HiSiliconPkg/Drivers/KirinUfsDxe/KirinUfsDxe.inf {
     <LibraryClasses>
