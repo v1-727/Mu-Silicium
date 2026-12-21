@@ -1,0 +1,25 @@
+[Defines]
+  INF_VERSION                    = 0x00010019
+  BASE_NAME                      = PmicDxe
+  FILE_GUID                      = 613B207B-0A31-4F6C-85A8-92DDC746F30C
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = PmicDxeEntryPoint
+
+[Sources]
+  PmicDxe.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  HiSiliconPkg/HiSiliconPkg.dec
+
+[LibraryClasses]
+  UefiBootServicesTableLib
+  UefiDriverEntryPoint
+
+[Protocols]
+  gHiSiliconPmicProtocolGuid  ## PRODUCES
+  gHiSiliconSpmiProtocolGuid  ## CONSUMES
+
+[Depex]
+  gHiSiliconSpmiProtocolGuid

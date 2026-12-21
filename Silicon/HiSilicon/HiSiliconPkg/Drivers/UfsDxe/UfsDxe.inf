@@ -1,0 +1,59 @@
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = UfsDxe
+  FILE_GUID                      = E0CC3FB2-9754-4912-969D-459FEAF51B30
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = InitUfsDriver
+
+[Sources]
+  UfsDxe.c
+  UfsDxe.h
+  UfsHostBridge.h
+  UfsPlatform.c
+  UfsPlatform.h
+
+[Packages]
+  EmbeddedPkg/EmbeddedPkg.dec
+  MdePkg/MdePkg.dec
+  SiliciumPkg/SiliciumPkg.dec
+  HiSiliconPkg/HiSiliconPkg.dec
+
+[LibraryClasses]
+  UefiBootServicesTableLib
+  UefiDriverEntryPoint
+  BaseLib
+  DmaLib
+  PcdLib
+  DebugLib
+  DevicePathLib
+  IoLib
+  BaseMemoryLib
+  MemoryAllocationLib
+  TimerLib
+
+[Guids]
+  gEfiDiskInfoUfsInterfaceGuid
+  gEfiUfsLU0Guid
+  gEfiUfsLU1Guid
+  gEfiUfsLU2Guid
+  gEfiUfsLU3Guid
+  gEfiUfsLU4Guid
+  gEfiUfsLU5Guid
+  gEfiUfsLU6Guid
+  gEfiUfsLU7Guid
+
+[Protocols]
+  gEfiDiskInfoProtocolGuid
+  gEfiBlockIoProtocolGuid
+  gEfiDevicePathProtocolGuid
+  gEfiCpuArchProtocolGuid
+  gEfiTimerArchProtocolGuid
+
+[FixedPcd]
+  gHiSiliconPkgTokenSpaceGuid.PcdUfsHcBaseAddress
+  gHiSiliconPkgTokenSpaceGuid.PcdUfsSysCtrlBaseAddress
+  gHiSiliconPkgTokenSpaceGuid.PcdUfsSingleLun
+
+[Depex]
+  gEfiCpuArchProtocolGuid AND gEfiTimerArchProtocolGuid

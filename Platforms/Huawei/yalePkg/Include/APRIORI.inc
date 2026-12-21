@@ -13,7 +13,7 @@ APRIORI DXE {
   INF MdeModulePkg/Universal/Variable/RuntimeDxe/VariableRuntimeDxe.inf
   INF MdeModulePkg/Universal/ResetSystemRuntimeDxe/ResetSystemRuntimeDxe.inf
   INF MdeModulePkg/Universal/WatchdogTimerDxe/WatchdogTimer.inf
-  INF HiSiliconPkg/Drivers/KirinUfsDxe/KirinUfsDxe.inf
+  INF HiSiliconPkg/Drivers/UfsDxe/UfsDxe.inf
   INF EmbeddedPkg/EmbeddedMonotonicCounter/EmbeddedMonotonicCounter.inf
   INF EmbeddedPkg/RealTimeClockRuntimeDxe/RealTimeClockRuntimeDxe.inf
   INF MdeModulePkg/Universal/PrintDxe/PrintDxe.inf
@@ -22,6 +22,7 @@ APRIORI DXE {
   INF MdeModulePkg/Universal/HiiDatabaseDxe/HiiDatabaseDxe.inf
   INF ArmPlatformPkg/Drivers/PL061GpioDxe/PL061GpioDxe.inf
   INF HiSiliconPkg/Drivers/SpmiDxe/SpmiDxe.inf
+  INF HiSiliconPkg/Drivers/PmicDxe/PmicDxe.inf
   INF HiSiliconPkg/Drivers/PowerKeyDxe/PowerKeyDxe.inf
   INF MdeModulePkg/Universal/BdsDxe/BdsDxe.inf
 

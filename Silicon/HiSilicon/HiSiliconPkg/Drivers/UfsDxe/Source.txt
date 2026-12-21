@@ -1,0 +1,13 @@
+Copied base:
+  Silicon/Samsung/SamsungPkg/Drivers/UfsDxe/UfsDxe.c
+  Silicon/Samsung/SamsungPkg/Drivers/UfsDxe/UfsDxe.h
+  Silicon/Samsung/SamsungPkg/Drivers/UfsDxe/UfsDxe.inf
+  Silicon/Samsung/SamsungPkg/Include/Library/UfsHostBridge.h
+
+Original Samsung provenance:
+  REPO: https://github.com/halal-beef/lk_linaro/
+  TAG:  Leon-TP1A-2A03V1-2A06R1
+  FILE: dev/scsi/ufs.c
+
+That platform implementation derives from OpenPlatformPkg's HiKey970
+DwUfsHcDxe and the local Kirin 980 kernel's ufs-cancer.c, ufs-kirin.h, ufshci.h and unipro.h.

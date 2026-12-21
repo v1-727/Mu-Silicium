@@ -33,6 +33,7 @@
 
   gHiSiliconPkgTokenSpaceGuid.PcdUfsHcBaseAddress|0xFF3C0000
   gHiSiliconPkgTokenSpaceGuid.PcdUfsSysCtrlBaseAddress|0xFF3E0000
+  gHiSiliconPkgTokenSpaceGuid.PcdUfsSingleLun|3
 
   #
   # UEFI Stack
@@ -70,9 +71,10 @@
 [Components]
   ArmPlatformPkg/Drivers/PL061GpioDxe/PL061GpioDxe.inf
   HiSiliconPkg/Drivers/SpmiDxe/SpmiDxe.inf
+  HiSiliconPkg/Drivers/PmicDxe/PmicDxe.inf
   HiSiliconPkg/Drivers/PowerKeyDxe/PowerKeyDxe.inf
 
-  HiSiliconPkg/Drivers/KirinUfsDxe/KirinUfsDxe.inf {
+  HiSiliconPkg/Drivers/UfsDxe/UfsDxe.inf {
     <LibraryClasses>
       DmaLib|EmbeddedPkg/Library/NonCoherentDmaLib/NonCoherentDmaLib.inf
       IoMmuLib|MdeModulePkg/Library/IoMmuLibNull/IoMmuLibNull.inf

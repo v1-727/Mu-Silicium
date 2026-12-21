@@ -10,7 +10,7 @@
   SPDX-License-Identifier: BSD-2-Clause-Patent
 **/
 
-#include "KirinUfsDxe.h"
+#include "UfsPlatform.h"
 
 STATIC UINTN       mUfsBase;
 STATIC UINTN       mSysCtrlBase;
@@ -746,7 +746,7 @@ StartLink (
 }
 
 EFI_STATUS
-KirinUfsPlatformInit (
+UfsPlatformInit (
   VOID
   )
 {
@@ -783,7 +783,7 @@ KirinUfsPlatformInit (
 }
 
 EFI_STATUS
-KirinUfsPlatformStop (
+UfsPlatformStop (
   VOID
   )
 {
